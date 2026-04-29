@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz — Imperiul Roman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header id="main-header" class="page-header">
+    <div class="header-bg-text">QUIZ</div>
+    <div class="header-content">
+        <div class="header-eagle">🎯</div>
+        <h1 class="main-title">QUIZ ROMAN</h1>
+        <p class="header-sub">Ești la fel de înțelept ca Cicero?</p>
+        <div class="header-line"></div>
+    </div>
+</header>
+
+<nav id="main-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-link" data-page="acasa"><span class="nav-icon">🏛️</span> Acasă</a>
+        <div class="nav-divider">✦</div>
+        <a href="istorie.html" class="nav-link" data-page="istorie"><span class="nav-icon">⚔️</span> Istorie</a>
+        <div class="nav-divider">✦</div>
+        <a href="cultura.html" class="nav-link" data-page="cultura"><span class="nav-icon">🏺</span> Cultură</a>
+        <div class="nav-divider">✦</div>
+        <a href="quiz.html" class="nav-link active" data-page="quiz"><span class="nav-icon">🎯</span> Quiz</a>
+    </div>
+</nav>
+
+<main>
+    <section class="quiz-section">
+
+        <!-- START SCREEN -->
+        <div class="quiz-screen" id="quiz-start">
+            <div class="quiz-card start-card">
+                <div class="start-icon">🏛️</div>
+                <h2>Provocarea Romană</h2>
+                <p>10 întrebări despre Imperiul Roman. Câte știi?</p>
+                <div class="difficulty-selector">
+                    <span>Dificultate:</span>
+                    <div class="diff-btns">
+                        <button class="diff-btn active" onclick="setDifficulty('all', this)">Toate</button>
+                        <button class="diff-btn" onclick="setDifficulty('easy', this)">Ușor</button>
+                        <button class="diff-btn" onclick="setDifficulty('hard', this)">Dificil</button>
+                    </div>
+                </div>
+                <button class="cta-button big" onclick="startQuiz()">⚔️ Începe Lupta!</button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div class="quiz-screen hidden" id="quiz-game">
+            <div class="quiz-card game-card">
+                <div class="quiz-header">
+                    <div class="quiz-progress-text">
+                        Întrebarea <span id="q-current">1</span> din <span id="q-total">10</span>
+                    </div>
+                    <div class="quiz-score-display">
+                        🏆 <span id="q-score">0</span> pct
+                    </div>
+                </div>
+
+                <div class="progress-bar-quiz">
+                    <div class="progress-fill-quiz" id="progress-fill"></div>
+                </div>
+
+                <div class="timer-bar">
+                    <div class="timer-fill" id="timer-fill"></div>
+                </div>
+                <div class="timer-text" id="timer-text">⏱ 15s</div>
+
+                <div class="question-area">
+                    <div class="question-category" id="q-category">📖 General</div>
+                    <h3 class="question-text" id="q-text">Întrebarea apare aici...</h3>
+                </div>
+
+                <div class="answers-grid" id="answers-grid">
+                    <!-- filled by JS -->
+                </div>
+
+                <div class="answer-feedback hidden" id="answer-feedback">
+                    <div class="feedback-icon" id="feedback-icon"></div>
+                    <div class="feedback-text" id="feedback-text"></div>
+                    <div class="feedback-explanation" id="feedback-explanation"></div>
+                    <button class="next-btn-quiz" onclick="nextQuestion()">Următoarea →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div class="quiz-screen hidden" id="quiz-results">
+            <div class="quiz-card results-card">
+                <div class="result-title-icon" id="result-icon">🏆</div>
+                <h2 id="result-title">Felicitări!</h2>
+                <div class="result-score-big">
+                    <span id="result-score">0</span>/<span id="result-total">10</span>
+                </div>
+                <div class="result-points">
+                    <span id="result-points">0</span> puncte
+                </div>
+                <p id="result-msg" class="result-message"></p>
+                <div class="result-rank" id="result-rank"></div>
+
+                <div class="result-breakdown" id="result-breakdown">
+                    <!-- filled by JS -->
+                </div>
+
+                <div class="result-btns">
+                    <button class="cta-button" onclick="restartQuiz()">🔄 Din Nou</button>
+                    <a href="index.html" class="cta-button secondary">🏛️ Acasă</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-spqr">S·P·Q·R</div>
+        <p>Lucrare de laborator — 2026</p>
+        <p class="footer-sub">Alea iacta est.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

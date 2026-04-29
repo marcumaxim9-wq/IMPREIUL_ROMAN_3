@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultură — Imperiul Roman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header id="main-header" class="page-header">
+    <div class="header-bg-text">CULTURA</div>
+    <div class="header-content">
+        <div class="header-eagle">🏺</div>
+        <h1 class="main-title">CULTURA ROMANĂ</h1>
+        <p class="header-sub">Artă, Arhitectură și Moștenire</p>
+        <div class="header-line"></div>
+    </div>
+</header>
+
+<nav id="main-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-link" data-page="acasa"><span class="nav-icon">🏛️</span> Acasă</a>
+        <div class="nav-divider">✦</div>
+        <a href="istorie.html" class="nav-link" data-page="istorie"><span class="nav-icon">⚔️</span> Istorie</a>
+        <div class="nav-divider">✦</div>
+        <a href="cultura.html" class="nav-link active" data-page="cultura"><span class="nav-icon">🏺</span> Cultură</a>
+        <div class="nav-divider">✦</div>
+        <a href="quiz.html" class="nav-link" data-page="quiz"><span class="nav-icon">🎯</span> Quiz</a>
+    </div>
+</nav>
+
+<main>
+
+    <!-- TABS CULTURĂ -->
+    <section class="tabs-section reveal-section">
+        <h2 class="section-title">Explorează Cultura</h2>
+        <div class="tabs-nav" id="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab('arhitectura')">🏛️ Arhitectură</button>
+            <button class="tab-btn" onclick="switchTab('drumuri')">🛤️ Drumuri</button>
+            <button class="tab-btn" onclick="switchTab('limba')">📜 Limba</button>
+            <button class="tab-btn" onclick="switchTab('religie')">⚡ Religie</button>
+            <button class="tab-btn" onclick="switchTab('spectacole')">🎭 Spectacole</button>
+        </div>
+
+        <div class="tab-content active" id="tab-arhitectura">
+            <div class="tab-inner">
+                <div class="tab-text">
+                    <h3>Arhitectura Romană</h3>
+                    <p>Romanii au construit monumente impresionante care au supraviețuit până astăzi.
+                    Principalele inovații includ arcul, cupola și betonul roman (<em>opus caementicium</em>).</p>
+                    <p><strong>Colosseumul</strong> putea găzdui 50.000–80.000 de spectatori și a fost construit
+                    între 70–80 d.Hr. Pantheonul are o cupolă de 43.3m diametru — recordul mondial timp
+                    de 1300 de ani!</p>
+                    <div class="monument-list" id="monument-list">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+                <div class="tab-visual arch-visual">
+                    <div class="arch-diagram">
+                        <div class="arch-top">🏛️</div>
+                        <div class="arch-name">Pantheon</div>
+                        <div class="arch-year">125 d.Hr.</div>
+                        <div class="arch-fact">Cupolă: 43.3m</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-drumuri">
+            <div class="tab-inner">
+                <div class="tab-text">
+                    <h3>Drumuri și Apeducte</h3>
+                    <p>Romanii au construit peste <strong>400.000 km de drumuri</strong> — suficient pentru
+                    a înconjura Pământul de 10 ori. Expresia <em>„Toate drumurile duc la Roma"</em> vine
+                    tocmai de aici.</p>
+                    <p>Apeductele transportau apă proaspătă din munți la distanțe de zeci de kilometri.
+                    Roma antică primea <strong>1 milion de litri de apă pe zi</strong>!</p>
+                    <div class="road-animation" id="road-anim">
+                        <div class="road-line"></div>
+                        <div class="road-traveler">🚶</div>
+                        <div class="road-label">Via Appia — 312 î.Hr.</div>
+                    </div>
+                </div>
+                <div class="tab-visual">
+                    <div class="aqueduct-stats">
+                        <div class="aq-stat"><span class="aq-num">11</span><span class="aq-desc">Apeducte în Roma</span></div>
+                        <div class="aq-stat"><span class="aq-num">800km</span><span class="aq-desc">Total apeducte</span></div>
+                        <div class="aq-stat"><span class="aq-num">400k</span><span class="aq-desc">km de drumuri</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-limba">
+            <div class="tab-inner">
+                <div class="tab-text">
+                    <h3>Limba Latină</h3>
+                    <p>Latina era limba oficială a imperiului. Din ea s-au dezvoltat <strong>limbile romanice</strong>,
+                    vorbite azi de peste 900 de milioane de oameni în lume.</p>
+                    <p>Româna, italiana, spaniola, franceza, portugheza și catalona — toate descendente
+                    directe ale latinei vulgare.</p>
+                </div>
+                <div class="tab-visual">
+                    <div class="language-tree" id="language-tree">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-religie">
+            <div class="tab-inner">
+                <div class="tab-text">
+                    <h3>Religia Romană</h3>
+                    <p>Romanii erau politeisti — adorau un panteon vast de zei, moșteniti parțial
+                    din Grecia. Jupiter, Marte, Venus, Mercur — zeii romani au influențat cultura
+                    occidentală profund.</p>
+                    <p>Sub Constantin cel Mare (<strong>313 d.Hr.</strong>), creștinismul a fost legalizat
+                    prin Edictul de la Milano, transformând definitiv imperiul.</p>
+                    <div class="gods-grid" id="gods-grid">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-spectacole">
+            <div class="tab-inner">
+                <div class="tab-text">
+                    <h3>Spectacole și Divertisment</h3>
+                    <p>Politica romană se baza pe principiul <em>„Panem et Circenses"</em> — Pâine și Circ.
+                    Oamenii primeau hrană gratuită și spectacole pentru a-i ține mulțumiți.</p>
+                    <p>Luptele de gladiatori, cursele de care (<em>Circus Maximus</em>, 250.000 locuri!),
+                    teatru și banchete publice — romanii știau cum să se distreze.</p>
+                </div>
+                <div class="tab-visual">
+                    <div class="gladiator-card">
+                        <div class="gladiator-emoji">⚔️</div>
+                        <div class="gladiator-name">Gladiator</div>
+                        <div class="gladiator-stats">
+                            <div class="g-stat"><span>Forță</span><div class="g-bar"><div style="width:90%"></div></div></div>
+                            <div class="g-stat"><span>Viteză</span><div class="g-bar"><div style="width:70%"></div></div></div>
+                            <div class="g-stat"><span>Rezistență</span><div class="g-bar"><div style="width:80%"></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOȘTENIREA -->
+    <section class="heritage-section reveal-section">
+        <h2 class="section-title">Moștenirea Romană</h2>
+        <p class="section-sub">Influențe care durează până astăzi</p>
+        <div class="heritage-grid" id="heritage-grid">
+            <!-- filled by JS -->
+        </div>
+    </section>
+
+    <!-- CITAT -->
+    <section class="quote-section reveal-section">
+        <div class="big-quote" id="rotating-quote">
+            <div class="quote-text">"Veni, vidi, vici."</div>
+            <div class="quote-author">— Iulius Caesar</div>
+        </div>
+        <button class="quote-btn" onclick="nextQuote()">Altă Zicală →</button>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-spqr">S·P·Q·R</div>
+        <p>Lucrare de laborator — 2026</p>
+        <p class="footer-sub">Alea iacta est.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

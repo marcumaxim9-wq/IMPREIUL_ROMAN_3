@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istorie — Imperiul Roman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header id="main-header" class="page-header">
+    <div class="header-bg-text">HISTORIA</div>
+    <div class="header-content">
+        <div class="header-eagle">⚔️</div>
+        <h1 class="main-title">ISTORIA</h1>
+        <p class="header-sub">De la Fondare la Cădere</p>
+        <div class="header-line"></div>
+    </div>
+</header>
+
+<nav id="main-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-link" data-page="acasa"><span class="nav-icon">🏛️</span> Acasă</a>
+        <div class="nav-divider">✦</div>
+        <a href="istorie.html" class="nav-link active" data-page="istorie"><span class="nav-icon">⚔️</span> Istorie</a>
+        <div class="nav-divider">✦</div>
+        <a href="cultura.html" class="nav-link" data-page="cultura"><span class="nav-icon">🏺</span> Cultură</a>
+        <div class="nav-divider">✦</div>
+        <a href="quiz.html" class="nav-link" data-page="quiz"><span class="nav-icon">🎯</span> Quiz</a>
+    </div>
+</nav>
+
+<main>
+
+    <!-- TIMELINE INTERACTIV -->
+    <section class="timeline-section reveal-section">
+        <h2 class="section-title">Linia Timpului</h2>
+        <p class="section-sub">Apasă pe un eveniment pentru detalii</p>
+
+        <div class="timeline-container" id="timeline-container">
+            <!-- filled by JS -->
+        </div>
+
+        <div class="timeline-detail-panel" id="timeline-detail">
+            <div class="detail-close" onclick="closeDetail()">✕</div>
+            <div id="detail-content"></div>
+        </div>
+    </section>
+
+    <!-- FONDAREA -->
+    <section class="content-section reveal-section">
+        <div class="content-card left-accent">
+            <h2 class="section-title">⚡ Fondarea</h2>
+            <p>
+                Imperiul Roman a fost fondat în anul <strong>27 î.Hr.</strong> când Octavian a primit
+                titlul de <em>Augustus</em> din partea Senatului. El a devenit primul împărat roman,
+                punând capăt perioadei republicane marcate de războaie civile.
+            </p>
+            <p>
+                Augustus a instaurat <em>Pax Romana</em> — o perioadă de pace relativă care a durat
+                aproape 200 de ani, permițând înflorirea civilizației romane.
+            </p>
+        </div>
+    </section>
+
+    <!-- APOGEUL -->
+    <section class="content-section reveal-section">
+        <div class="content-card right-accent">
+            <h2 class="section-title">🏆 Apogeul</h2>
+            <p>
+                Sub împăratul <strong>Traian</strong> (98–117 d.Hr.), imperiul a atins dimensiunea maximă,
+                întinzându-se pe trei continente: Europa, Asia și Africa.
+            </p>
+            <p>
+                Legiunile romane erau imbatabile, iar arhitectura, dreptul și cultura romană
+                se răspândeau în întreaga lume cunoscută.
+            </p>
+
+            <!-- PROGRESS BAR EXTENSIE TERITORIALA -->
+            <div class="territory-chart">
+                <h3 class="chart-title">Extinderea Teritorială</h3>
+                <div class="territory-bar-item">
+                    <span>Europa</span>
+                    <div class="t-bar"><div class="t-fill" data-width="85"></div></div>
+                    <span>85%</span>
+                </div>
+                <div class="territory-bar-item">
+                    <span>Africa de Nord</span>
+                    <div class="t-bar"><div class="t-fill" data-width="70"></div></div>
+                    <span>70%</span>
+                </div>
+                <div class="territory-bar-item">
+                    <span>Asia Mică</span>
+                    <div class="t-bar"><div class="t-fill" data-width="55"></div></div>
+                    <span>55%</span>
+                </div>
+                <div class="territory-bar-item">
+                    <span>Orientul Mijlociu</span>
+                    <div class="t-bar"><div class="t-fill" data-width="30"></div></div>
+                    <span>30%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CĂDEREA -->
+    <section class="content-section reveal-section">
+        <div class="content-card danger-accent">
+            <h2 class="section-title">💀 Căderea</h2>
+            <p>
+                În secolul al III-lea, imperiul a intrat în criză profundă. Instabilitate politică,
+                inflație, invazii barbare și epidemii au slăbit treptat puterea romană.
+            </p>
+            <p>
+                În <strong>395 d.Hr.</strong>, imperiul a fost împărțit definitiv în <em>Imperiul Roman de Apus</em>
+                și <em>Imperiul Roman de Răsărit</em> (Bizanțul).
+            </p>
+            <p>
+                Imperiul Roman de Apus a căzut în <strong>476 d.Hr.</strong> când ultimul împărat,
+                <em>Romulus Augustulus</em>, a fost detronat de Odoacru.
+            </p>
+
+            <div class="collapse-reasons">
+                <h3 class="chart-title">Cauzele Căderii</h3>
+                <div class="reason-item" onclick="toggleReason(this)">
+                    <div class="reason-header">
+                        <span>⚔️</span> Invaziile Barbare
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-body">
+                        Vizigotii, Hunii, Vandalii și alte triburi germaice au atacat constant frontierele.
+                        În 410 d.Hr., Roma a fost jefuită de Alaric I, eveniment care a șocat lumea antică.
+                    </div>
+                </div>
+                <div class="reason-item" onclick="toggleReason(this)">
+                    <div class="reason-header">
+                        <span>💰</span> Criza Economică
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-body">
+                        Devalorizarea monedei, taxele excesive și declinul comerțului au dus la colapsul
+                        economic al imperiului în secolele III-IV d.Hr.
+                    </div>
+                </div>
+                <div class="reason-item" onclick="toggleReason(this)">
+                    <div class="reason-header">
+                        <span>🏛️</span> Instabilitatea Politică
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-body">
+                        Între 235-284 d.Hr. — „Criza Secolului al III-lea" — imperiul a avut peste 50 de împărați,
+                        mulți dintre ei asasinați. Haosul politic a paralizat administrația.
+                    </div>
+                </div>
+                <div class="reason-item" onclick="toggleReason(this)">
+                    <div class="reason-header">
+                        <span>⚕️</span> Epidemii și Depopulare
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-body">
+                        Ciuma Antonină (165-180 d.Hr.) și Ciuma lui Ciprian (249-262 d.Hr.) au ucis
+                        milioane de oameni, decimând armata și forța de muncă.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-spqr">S·P·Q·R</div>
+        <p>Lucrare de laborator — 2026</p>
+        <p class="footer-sub">Alea iacta est.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

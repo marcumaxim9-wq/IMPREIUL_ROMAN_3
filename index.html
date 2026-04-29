@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperiul Roman — Acasă</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR PERSONALIZAT -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- PARTICLES BACKGROUND -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- PRELOADER -->
+<div id="preloader">
+    <div class="preloader-inner">
+        <div class="spqr-text">S·P·Q·R</div>
+        <div class="preloader-bar"><div class="preloader-fill"></div></div>
+        <div class="preloader-sub">Se încarcă Imperiul...</div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header id="main-header">
+    <div class="header-bg-text">SPQR</div>
+    <div class="header-content">
+        <div class="header-eagle">🦅</div>
+        <h1 class="main-title" data-text="IMPERIUL ROMAN">IMPERIUL ROMAN</h1>
+        <p class="header-sub">27 î.Hr. — 476 d.Hr. &nbsp;·&nbsp; Senatus Populusque Romanus</p>
+        <div class="header-line"></div>
+    </div>
+    <div class="scroll-hint">
+        <span>SCROLL</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</header>
+
+<!-- NAV -->
+<nav id="main-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-link active" data-page="acasa">
+            <span class="nav-icon">🏛️</span> Acasă
+        </a>
+        <div class="nav-divider">✦</div>
+        <a href="istorie.html" class="nav-link" data-page="istorie">
+            <span class="nav-icon">⚔️</span> Istorie
+        </a>
+        <div class="nav-divider">✦</div>
+        <a href="cultura.html" class="nav-link" data-page="cultura">
+            <span class="nav-icon">🏺</span> Cultură
+        </a>
+        <div class="nav-divider">✦</div>
+        <a href="quiz.html" class="nav-link" data-page="quiz">
+            <span class="nav-icon">🎯</span> Quiz
+        </a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+    <!-- HERO STATS (COUNTER) -->
+    <section class="stats-section reveal-section">
+        <h2 class="section-title">Imperiul în Cifre</h2>
+        <div class="stats-grid">
+            <div class="stat-card" data-target="500" data-suffix=" ani">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Ani de Dominație</div>
+                <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-card" data-target="50" data-suffix="M+">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Locuitori</div>
+                <div class="stat-icon">👥</div>
+            </div>
+            <div class="stat-card" data-target="5" data-suffix="M km²">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Suprafață</div>
+                <div class="stat-icon">🗺️</div>
+            </div>
+            <div class="stat-card" data-target="400" data-suffix="k km">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Drumuri Construite</div>
+                <div class="stat-icon">🛤️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCERE -->
+    <section class="intro-section reveal-section">
+        <div class="intro-grid">
+            <div class="intro-text">
+                <h2 class="section-title">Introducere</h2>
+                <p>
+                    Imperiul Roman a fost una dintre cele mai mari civilizații din istoria omenirii.
+                    A fost fondat în anul <strong>27 î.Hr.</strong> când Octavian a primit titlul de Augustus,
+                    devenind primul împărat roman.
+                </p>
+                <p>
+                    La apogeul său, imperiul se întindea de la <em>Britannia</em> în nord până în
+                    <em>Egipt</em> în sud, și de la <em>Spania</em> în vest până la <em>Mesopotamia</em> în est.
+                </p>
+                <a href="istorie.html" class="cta-button">
+                    Explorează Istoria <span>→</span>
+                </a>
+            </div>
+            <div class="info-panel">
+                <div class="info-panel-title">⚔ Fapte Rapide</div>
+                <div class="info-row"><span class="info-key">Capitală</span><span class="info-val">Roma</span></div>
+                <div class="info-row"><span class="info-key">Limbă</span><span class="info-val">Latina</span></div>
+                <div class="info-row"><span class="info-key">Religie</span><span class="info-val">Politeism → Creștinism</span></div>
+                <div class="info-row"><span class="info-key">Monedă</span><span class="info-val">Denarius</span></div>
+                <div class="info-row"><span class="info-key">Armată</span><span class="info-val">Legiunile Romane</span></div>
+                <div class="info-row"><span class="info-key">Moștenire</span><span class="info-val">Drept, Limbă, Arhitectură</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPĂRAȚI CAROUSEL -->
+    <section class="emperors-section reveal-section">
+        <h2 class="section-title">Împărații Legendari</h2>
+        <div class="emperors-carousel">
+            <button class="carousel-btn prev-btn" onclick="changeEmperor(-1)">‹</button>
+            <div class="emperor-display" id="emperor-display">
+                <!-- filled by JS -->
+            </div>
+            <button class="carousel-btn next-btn" onclick="changeEmperor(1)">›</button>
+        </div>
+        <div class="emperor-dots" id="emperor-dots"></div>
+    </section>
+
+    <!-- CARD FLIP SECTION -->
+    <section class="flip-section reveal-section">
+        <h2 class="section-title">Curiozități Romane</h2>
+        <p class="section-sub">Apasă pe carduri pentru a descoperi!</p>
+        <div class="flip-grid" id="flip-grid">
+            <!-- filled by JS -->
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section reveal-section">
+        <div class="cta-banner">
+            <h2>Testează-ți Cunoștințele!</h2>
+            <p>Ai citit totul? Încearcă quiz-ul nostru despre Imperiul Roman!</p>
+            <a href="quiz.html" class="cta-button big">
+                🎯 Începe Quiz-ul
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-spqr">S·P·Q·R</div>
+        <p>Lucrare de laborator — 2026</p>
+        <p class="footer-sub">Alea iacta est.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
